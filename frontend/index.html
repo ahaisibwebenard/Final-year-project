@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CS Learning Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="static/css/styles.css?v=20261008-api-origin-4" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand-wrap" href="#automata" aria-label="CS Learning Lab home">
+        <span class="brand-mark">CS</span>
+        <span><span class="eyebrow">Interactive Learning Lab</span><strong>CS Learning Lab</strong></span>
+      </a>
+      <nav class="dashboard-nav" aria-label="Learning dashboards">
+        <button class="nav-button active" data-dashboard="automata">Automata</button>
+        <button class="nav-button" data-dashboard="structures">Data Structures &amp; Algorithms</button>
+      </nav>
+      <div class="speed-control"><label for="animation-seconds">Step duration</label><input id="animation-seconds" type="number" min="0.1" max="3600" step="0.1" value="0.7" aria-label="Animation duration in seconds" /><span>seconds</span></div>
+      <span class="topbar-badge"><span class="live-dot"></span> Student workspace</span>
+    </header>
+
+    <main>
+      <section class="dashboard-view active" id="automata-dashboard" aria-labelledby="automata-heading">
+        <div class="dashboard-heading">
+          <div><p class="eyebrow">Abstract machines</p><h1 id="automata-heading">Automata workbench</h1><p>Trace state transitions, stack actions, and tape-head movement.</p></div>
+          <label class="pattern-control" for="automata-kind">Language / machine<select id="automata-kind">
+            <optgroup label="Regular languages · DFA and NFA">
+              <option value="starts">Starts with 01 · DFA</option>
+              <option value="contains">Contains 01 · DFA</option>
+              <option value="ends" selected>Ends with 01 · DFA</option>
+              <option value="nfa-contains">Contains 01 · NFA</option>
+              <option value="epsilon">Contains 01 · ε-NFA</option>
+              <option value="even-ones">Even number of ones · DFA</option>
+              <option value="odd-ones">Odd number of ones · DFA</option>
+              <option value="exactly-two-ones">Exactly two ones · DFA</option>
+              <option value="contains-101">Contains 101 · DFA</option>
+              <option value="binary-divisible-by-3">Binary value divisible by 3 · DFA</option>
+              <option value="alternating">Alternating bits · DFA</option>
+              <option value="regex">Regular expression → ε-NFA</option>
+            </optgroup>
+            <optgroup label="Context-free languages · PDA">
+              <option value="pda-balanced">Balanced parentheses · PDA</option>
+              <option value="pda-brackets">Balanced bracket types · PDA</option>
+              <option value="pda-anbn">aⁿbⁿ · deterministic PDA</option>
+              <option value="pda-palindrome">Binary palindromes · NPDA</option>
+            </optgroup>
+            <optgroup label="Context-free grammars · Earley parser">
+              <option value="cfg-anbn">Grammar · aⁿbⁿ</option>
+              <option value="cfg-palindrome">Grammar · binary palindromes</option>
+              <option value="cfg-balanced">Grammar · balanced parentheses</option>
+              <option value="cfg-equal-ab">Grammar · equal counts of a and b</option>
+              <option value="cfg-expressions">Grammar · arithmetic expressions</option>
+            </optgroup>
+            <optgroup label="Turing machines">
+              <option value="tm-unary">Unary increment · TM</option>
+              <option value="tm-binary-increment">Binary increment · TM</option>
+              <option value="tm-palindrome">Binary palindrome decider · TM</option>
+            </optgroup>
+          </select></label>
+        </div>
+
+        <div class="regex-builder" id="regex-builder" hidden>
+          <label for="regex-expression">Regular expression</label>
+          <input id="regex-expression" value="(0|1)*01" spellcheck="false" />
+          <button class="control-button primary" id="compile-regex">Build ε-NFA</button>
+          <span>Operators: union | · implicit concatenation · Kleene star * · one or more + · optional ? · ε · ∅</span>
+        </div>
+
+        <div class="automata-layout">
+          <section class="sim-panel automata-panel" aria-label="Automaton simulation">
+            <div class="sim-toolbar">
+              <div><span class="panel-kicker">LIVE SIMULATION</span><h2 id="machine-title">Deterministic finite automaton</h2></div>
+              <div class="toolbar-actions"><button class="control-button" id="step-automata" title="Advance one input symbol">Step</button><button class="control-button primary" id="run-automata">▶ Run</button><button class="control-button" id="convert-automata">NFA → DFA</button><button class="icon-button" id="reset-automata" title="Reset simulation" aria-label="Reset simulation">↺</button></div>
+            </div>
+            <div class="input-row"><label for="automata-input">Input string</label><input id="automata-input" value="1101" autocomplete="off" /><span class="input-hint">Alphabet: 0, 1</span></div>
+            <div class="finite-tools" id="finite-tools">
+              <span class="tool-caption">DFA language tools</span>
+              <button class="control-button" id="complete-automata" type="button">Complete</button>
+              <button class="control-button" id="complement-automata" type="button">Complement</button>
+              <button class="control-button" id="minimize-automata" type="button">Minimize</button>
+              <label for="compare-machine">Compare with<select id="compare-machine"><option value="starts">Starts with 01</option><option value="contains">Contains 01</option><option value="ends">Ends with 01</option><option value="even-ones">Even number of ones</option><option value="exactly-two-ones">Exactly two ones</option><option value="contains-101">Contains 101</option></select></label>
+              <button class="control-button" id="equivalence-automata" type="button">Check equivalence</button>
+              <label for="product-operation">Build<select id="product-operation"><option value="intersection">Intersection</option><option value="union">Union</option><option value="difference">Difference</option></select></label>
+              <button class="control-button" id="product-automata" type="button">Product DFA</button>
+              <div id="automata-operation-output" class="automata-operation-output" aria-live="polite"></div>
+            </div>
+            <div class="automata-canvas-wrap">
+              <svg id="automata-graph" class="automata-graph" viewBox="0 0 700 320" role="img" aria-label="State transition diagram. Circles represent states and labeled arrows represent transitions.">
+                <defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" /></marker></defs>
+                <g id="automata-edges"></g><g id="automata-states"></g>
+              </svg>
+              <div class="graph-legend" aria-label="Diagram notation">
+                <span><i class="legend-start" aria-hidden="true"></i>Start state</span>
+                <span><i class="legend-accept" aria-hidden="true"></i>Accepting state</span>
+                <span><i class="legend-current" aria-hidden="true"></i>Current state</span>
+                <span><i class="legend-transition" aria-hidden="true"></i>Current transition</span>
+              </div>
+            </div>
+            <div class="machine-extra" id="machine-extra" aria-live="polite"></div>
+            <div class="tape-header"><span>INPUT TAPE</span><span id="tape-position">Waiting to start</span></div>
+            <div class="input-tape" id="input-tape" aria-live="polite"></div>
+            <div class="simulation-footer"><div id="automata-message" class="simulation-message">Machine ready. Press Run to process the string.</div><span class="result-pill" id="automata-result">Not run</span></div>
+          </section>
+
+          <aside class="side-column">
+            <section class="side-panel theory-panel" id="theory-panel"><span class="panel-kicker">THEORY NOTES</span><h2 id="theory-title">Deterministic finite automaton</h2><p id="theory-description">One current state summarizes all input read so far.</p><dl id="theory-facts"></dl></section>
+            <section class="side-panel"><span class="panel-kicker">CURRENT STEP</span><div class="step-count" id="automata-step-count">0 <small>/ 0</small></div><p id="automata-step-detail">The start arrow points to q0. The highlighted state will move as each symbol is read.</p><div class="step-track" id="automata-step-track"></div></section>
+            <section class="side-panel challenge-panel"><span class="panel-kicker">TRY THE MODEL</span><h2 id="pattern-heading">Ends in 01</h2><p id="pattern-help">Test an input string against the selected language. The empty string is allowed.</p><label for="challenge-input">Your input</label><input id="challenge-input" value="1101" autocomplete="off" /><button class="control-button primary full-width" id="validate-challenge">Evaluate input</button><div id="challenge-output" class="challenge-feedback" aria-live="polite"></div></section>
+          </aside>
+        </div>
+
+        <section class="sim-panel grammar-workspace" id="grammar-workspace" hidden>
+          <div class="sim-toolbar"><div><span class="panel-kicker">CONTEXT-FREE GRAMMAR</span><h2 id="grammar-title">Grammar recognition</h2></div><span class="evaluation-tag">Earley chart parser</span></div>
+          <p id="grammar-description" class="grammar-description"></p>
+          <div class="grammar-rules"><span class="panel-kicker">PRODUCTIONS</span><pre id="grammar-productions"></pre></div>
+          <div class="grammar-input-row"><label for="grammar-input">Input string</label><input id="grammar-input" autocomplete="off" /><button class="control-button primary" id="parse-grammar">Parse string</button><button class="control-button" id="grammar-accept-example">Accepted example</button><button class="control-button" id="grammar-reject-example">Rejected example</button></div>
+          <div id="grammar-result" class="grammar-result" aria-live="polite"></div>
+          <div id="grammar-chart" class="grammar-chart" aria-label="Earley chart visualization"></div>
+        </section>
+
+        <details class="theory-reference">
+          <summary>Automata theory reference</summary>
+          <div class="theory-reference-grid">
+            <article><h3>Formal languages</h3><p>An alphabet Σ is a finite set of symbols; Σ* contains every finite string, including ε. A language is any subset of Σ*.</p></article>
+            <article><h3>Regular languages</h3><p>DFA, NFA, ε-NFA, and regular expressions describe exactly the regular languages. Regular languages are closed under union, intersection, complement, concatenation, and Kleene star.</p></article>
+            <article><h3>Transition functions</h3><p>A DFA transition function δ: Q × Σ → Q chooses one next state. An NFA uses δ: Q × Σ → 𝒫(Q); acceptance means at least one path ends in a final state. ε-NFA moves consume no input.</p></article>
+            <article><h3>Regular-expression precedence</h3><p>Postfix repetition binds most tightly, concatenation next, and union | least tightly. Thompson construction builds an equivalent ε-NFA; subset construction builds an equivalent DFA.</p></article>
+            <article><h3>Myhill–Nerode theorem</h3><p>x and y are equivalent for language L when every suffix z makes xz and yz agree on membership. L is regular exactly when this relation has finitely many classes; those classes are the states of a minimal DFA.</p></article>
+            <article><h3>Regular pumping lemma</h3><p>Every regular language has a pumping length p: each string s with |s| ≥ p can be split s = xyz with |xy| ≤ p, |y| &gt; 0, and xyⁱz in the language for every i ≥ 0. The lemma is a necessary condition, not a general proof of regularity.</p></article>
+            <article><h3>Context-free languages</h3><p>CFGs generate exactly the context-free languages; nondeterministic PDAs recognize them. A single stack cannot recognize every context-free-looking counting problem: {aⁿbⁿcⁿ | n ≥ 0} is not context-free.</p></article>
+            <article><h3>CFG parsing and ambiguity</h3><p>Parse trees witness derivations. A grammar is ambiguous if some string has multiple parse trees; ambiguity of an arbitrary CFG is undecidable. The included Earley chart demonstrates recognition and keeps parser state visible.</p></article>
+            <article><h3>Context-free closure</h3><p>Context-free languages are closed under union, concatenation, and Kleene star, and under intersection with regular languages. They are not closed under intersection or complement in general.</p></article>
+            <article><h3>Context-free pumping lemma</h3><p>For sufficiently long s in a CFL, s = uvwxy with |vwx| bounded, |vx| &gt; 0, and uvⁱwxⁱy in the language for every i ≥ 0. Like the regular pumping lemma, it is mainly used to prove non-membership in a class.</p></article>
+            <article><h3>Chomsky hierarchy</h3><p>Regular ⊊ context-free ⊊ context-sensitive ⊊ recursively enumerable. Finite automata, PDAs, linear-bounded automata, and Turing machines characterize these classes.</p></article>
+            <article><h3>Turing-machine variants</h3><p>Multi-tape machines and nondeterministic Turing machines have the same language-recognition power as a deterministic single-tape machine, though simulation can cost time. A universal machine simulates an encoded machine and input.</p></article>
+            <article><h3>Decidability and recognition</h3><p>A decider halts on every input. A recognizer accepts members and may run forever on nonmembers; recursively enumerable languages are exactly those recognized by Turing machines.</p></article>
+            <article><h3>Undecidability</h3><p>The acceptance and halting problems for Turing machines are undecidable. Mapping reductions transfer undecidability; Rice’s theorem covers every nontrivial semantic property of recursively enumerable languages.</p></article>
+          </div>
+        </details>
+      </section>
+
+      <section class="dashboard-view" id="structures-dashboard" aria-labelledby="structures-heading" hidden>
+        <div class="dashboard-heading"><div><p class="eyebrow">Hands-on operations</p><h1 id="structures-heading">Data structures &amp; algorithms</h1><p>Change the values and watch each operation reshape the data.</p></div><div class="complexity-badge" id="complexity-badge">Ready to simulate</div></div>
+        <div class="operation-categories" role="tablist" aria-label="Choose an algorithm area">
+          <button class="category-tab active" data-category="structures" role="tab" aria-selected="true">Data structures</button>
+          <button class="category-tab" data-category="searching" role="tab" aria-selected="false">Searching algorithms</button>
+          <button class="category-tab" data-category="sorting" role="tab" aria-selected="false">Sorting algorithms</button>
+          <button class="category-tab" data-category="graphs" role="tab" aria-selected="false">Graph algorithms</button>
+        </div>
+        <div class="operation-tabs" role="tablist" aria-label="Choose a visualization">
+          <button class="operation-tab active" data-category="structures" data-operation="stack" role="tab" aria-selected="true">Stack</button>
+          <button class="operation-tab" data-category="structures" data-operation="queue" role="tab" aria-selected="false">Queue</button>
+          <button class="operation-tab" data-category="structures" data-operation="linked-list" role="tab" aria-selected="false">Linked list</button>
+          <button class="operation-tab" data-category="structures" data-operation="bst" role="tab" aria-selected="false">BST</button>
+          <button class="operation-tab" data-category="structures" data-operation="tree-traversal" role="tab" aria-selected="false">Tree traversals</button>
+          <button class="operation-tab" data-category="graphs" data-operation="graph-bfs" role="tab" aria-selected="false" hidden>BFS</button>
+          <button class="operation-tab" data-category="graphs" data-operation="graph-dfs" role="tab" aria-selected="false" hidden>DFS</button>
+          <button class="operation-tab" data-category="searching" data-operation="linear-search" role="tab" aria-selected="false" hidden>Linear search</button>
+          <button class="operation-tab" data-category="searching" data-operation="binary-search" role="tab" aria-selected="false" hidden>Binary search</button>
+          <button class="operation-tab" data-category="sorting" data-operation="bubble-sort" role="tab" aria-selected="false" hidden>Bubble sort</button>
+          <button class="operation-tab" data-category="sorting" data-operation="selection-sort" role="tab" aria-selected="false" hidden>Selection sort</button>
+          <button class="operation-tab" data-category="sorting" data-operation="insertion-sort" role="tab" aria-selected="false" hidden>Insertion sort</button>
+          <button class="operation-tab" data-category="sorting" data-operation="merge-sort" role="tab" aria-selected="false" hidden>Merge sort</button>
+          <button class="operation-tab" data-category="sorting" data-operation="quick-sort" role="tab" aria-selected="false" hidden>Quick sort</button>
+        </div>
+        <section class="sim-panel structure-workspace">
+          <div class="sim-toolbar"><div><span class="panel-kicker" id="operation-kicker">DATA STRUCTURE</span><h2 id="operation-title">Stack</h2></div><div class="structure-explainer" id="operation-description">The newest item sits at the top and is the first one removed.</div></div>
+          <div class="operation-controls" id="operation-controls"></div>
+          <div class="structure-stage" id="structure-stage" aria-live="polite"></div>
+          <div class="simulation-footer"><div id="structure-message" class="simulation-message">Ready. Choose an operation to begin.</div><span class="result-pill" id="structure-result">Waiting</span></div>
+        </section>
+      </section>
+    </main>
+    <script src="static/js/app.js?v=20261008-api-origin-4"></script>
+  </body>
+</html>
